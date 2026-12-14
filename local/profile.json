@@ -1,0 +1,37 @@
+{
+  "profile": "local-neptune-software-experiment",
+  "magic": "SGIP",
+  "version": [1, 0],
+  "header": ">4sBBBBII",
+  "fields": ["magic", "major", "minor", "direction", "opcode", "request_id", "body_bytes"],
+  "directions": {"request": 0, "response": 1},
+  "request_id": {"first": 1, "step": 1, "last": 4294967295, "repeat": "abort"},
+  "formats": "Python struct, big endian, no padding. Handle prefix QI = incarnation, epoch. Texture appends u32 id. Ticket appends u64 generation.",
+  "capabilities": {"software_d3d11": 1, "clear": 2, "rgba8_read": 4, "cancel": 8},
+  "minimum": 7,
+  "unknown_allowed_bits": "ignore",
+  "unknown_required_bits": "abort",
+  "response": "u8 status + exact request body + success fields only if status zero",
+  "operations": {
+    "open":    [1, ">II16s", ">QII", "allowed required device_uuid", "incarnation epoch negotiated", [10,11,12,13,14,15,16,20,40,45,46,50]],
+    "create":  [2, ">QIIII", ">", "session next_id width height", "", [22,23,24,28,40,41,44,45,46,49]],
+    "submit":  [3, ">QIIQB", ">Q", "texture expected_generation color", "ticket_generation", [21,40,41,42,43,45,46,47,49]],
+    "read":    [4, ">QIIQ", ">HHBH16384s", "ticket", "width height format packed_pitch rgba", [25,26,28,29,30,41,42,43,47,48,49]],
+    "cancel":  [5, ">QIIQ", ">", "ticket", "", [25,26,28,41,42,43,47,48,49]],
+    "release": [6, ">QII", ">", "texture", "", [40,41,42,43,49]],
+    "close":   [7, ">QI", ">", "session", "", [40,41,50]]
+  },
+  "color": {"green": 0, "red": 1, "read_only": 2},
+  "image": [64, 64, 1, 256],
+  "format": {"RGBA8_UNORM": 1},
+  "max_body": 16416,
+  "status": {
+    "0":"Ok", "10":"Init", "11":"Missing", "12":"Device", "13":"Interop",
+    "14":"Identity", "15":"Software", "16":"Unsupported", "20":"Context",
+    "21":"Decode", "22":"Allocation", "23":"Staging", "24":"Query",
+    "25":"Event", "26":"Deadline", "28":"Lost", "29":"Mapping", "30":"Layout",
+    "40":"Busy", "41":"StaleSession", "42":"Unknown", "43":"Released",
+    "44":"Sequence", "45":"Limit", "46":"Invalid", "47":"StaleGeneration",
+    "48":"NoSubmission", "49":"Failed", "50":"Cleanup"
+  }
+}
