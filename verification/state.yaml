@@ -3,19 +3,19 @@
   "bridge_version": "manual-verification-bridge-v1",
   "repository": "platform",
   "authority_mode": "MANUAL_AUTHORITY",
-  "status": "BUILDING",
-  "previous_status": "POST_MERGE_VERIFIED",
+  "status": "INDEPENDENT_REVIEW_PENDING",
+  "previous_status": "BUILDING",
   "transition": {
-    "from": "POST_MERGE_VERIFIED",
-    "to": "BUILDING",
+    "from": "BUILDING",
+    "to": "INDEPENDENT_REVIEW_PENDING",
     "authority": "BUILDER"
   },
   "risk": {
     "class": "R3",
     "reason": "Local product integration and prospective verified-cycle restart"
   },
-  "review_subject_digest": null,
-  "review_subject_commit": null,
+  "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
+  "review_subject_commit": "2c386b76e1f2d070bd3823df212d1bdbfc68a5eb",
   "evidence": [
     {
       "id": "INITIAL-BASELINE-BOOTSTRAP-BUILDER-20260902",
@@ -328,6 +328,19 @@
       "review_subject_digest": "6ea1cfe40e38ff88e86988a3e4125e1eea9e9a659a9744f15b4c2eccd7924ab4",
       "active": false,
       "report_path": "verification/reports/POST_MERGE_VERIFICATION_MISSING_PARENT_FIXTURE_20261026.json"
+    },
+    {
+      "id": "BUILDER-PRODUCT-INTEGRATION-20261214-PLATFORM",
+      "type": "BUILDER_REPORT",
+      "producer": "BUILDER",
+      "role": "BUILDER",
+      "authority": "MANUAL_AUTHORITY",
+      "commit_sha": "2c386b76e1f2d070bd3823df212d1bdbfc68a5eb",
+      "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
+      "created_at": "2026-12-14T12:22:50.122641+00:00",
+      "verdict": "BUILDER_GREEN",
+      "active": true,
+      "report_path": "verification/reports/product-integration-20261214/BUILDER.json"
     }
   ],
   "remediation_inputs": [
