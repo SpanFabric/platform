@@ -7,7 +7,7 @@
   "directions": {"request": 0, "response": 1},
   "request_id": {"first": 1, "step": 1, "last": 4294967295, "repeat": "abort"},
   "formats": "Python struct, big endian, no padding. Handle prefix QI = incarnation, epoch. Texture appends u32 id. Ticket appends u64 generation.",
-  "capabilities": {"software_d3d11": 1, "clear": 2, "rgba8_read": 4, "cancel": 8},
+  "capabilities": {"software_d3d11": 1, "clear": 2, "rgba8_read": 4, "cancel": 8, "upload_draw": 16},
   "minimum": 7,
   "unknown_allowed_bits": "ignore",
   "unknown_required_bits": "abort",
@@ -19,12 +19,13 @@
     "read":    [4, ">QIIQ", ">HHBH16384s", "ticket", "width height format packed_pitch rgba", [25,26,28,29,30,41,42,43,47,48,49]],
     "cancel":  [5, ">QIIQ", ">", "ticket", "", [25,26,28,41,42,43,47,48,49]],
     "release": [6, ">QII", ">", "texture", "", [40,41,42,43,49]],
-    "close":   [7, ">QI", ">", "session", "", [40,41,50]]
+    "close":   [7, ">QI", ">", "session", "", [40,41,50]],
+    "upload_draw": [8, ">QIIQHHBHB24s16384s", ">Q", "texture expected_generation width height format packed_pitch draw vertex_bytes rgba", "ticket_generation", [21,22,28,40,41,42,43,45,46,47,49]]
   },
   "color": {"green": 0, "red": 1, "read_only": 2},
   "image": [64, 64, 1, 256],
   "format": {"RGBA8_UNORM": 1},
-  "max_body": 16416,
+  "max_body": 16449,
   "status": {
     "0":"Ok", "10":"Init", "11":"Missing", "12":"Device", "13":"Interop",
     "14":"Identity", "15":"Software", "16":"Unsupported", "20":"Context",
