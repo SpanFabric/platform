@@ -3,12 +3,12 @@
   "bridge_version": "manual-verification-bridge-v1",
   "repository": "platform",
   "authority_mode": "MANUAL_AUTHORITY",
-  "status": "ACCEPTED",
-  "previous_status": "READY_FOR_OWNER_ACCEPTANCE",
+  "status": "MERGED",
+  "previous_status": "ACCEPTED",
   "transition": {
-    "from": "READY_FOR_OWNER_ACCEPTANCE",
-    "to": "ACCEPTED",
-    "authority": "OWNER"
+    "from": "ACCEPTED",
+    "to": "MERGED",
+    "authority": "MERGE_HOSTING_GATE"
   },
   "risk": {
     "class": "R3",
@@ -435,6 +435,20 @@
       "verdict": "ACCEPTED",
       "active": true,
       "report_path": "verification/reports/product-integration-20261214/UPLOAD-DRAW-OWNER-ACCEPTANCE.json"
+    },
+    {
+      "id": "MERGED-UPLOAD-DRAW-PLATFORM",
+      "type": "MERGE_STATE",
+      "producer": "MERGE_HOSTING_GATE",
+      "role": "MERGE_HOSTING_GATE",
+      "authority": "MANUAL_AUTHORITY",
+      "commit_sha": "2ad07eee9182e8dd156e0f330ab9f6f39077cf8b",
+      "merge_commit_sha": "2ad07eee9182e8dd156e0f330ab9f6f39077cf8b",
+      "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+      "created_at": "2026-12-15T14:26:23.683014+00:00",
+      "verdict": "MERGED",
+      "active": true,
+      "report_path": "verification/reports/product-integration-20261214/UPLOAD-DRAW-MERGED.json"
     }
   ],
   "remediation_inputs": [
@@ -600,5 +614,6 @@
     "Owner-authorized append-only persistence of FBR-WTR-001-POSITIVE-PATH-FALLBACK-FINAL-20261004: technical ACCEPTED bound to material 42f80f11eebc94d3e536596f8f0268cc57503210 and digest caaa93e1ca2897e4dad9cea96afebc1215cec4b0e640b3b2a78ed2291a9b24a9. Historical reports remain unchanged and historical failed Fresh BREAKER state evidence remains inactive. READY_FOR_OWNER_ACCEPTANCE is technical readiness only; hosting controls, Owner Acceptance, merge/post-merge, GATE-000 PASS, PHASE-000 completion and PHASE-001 authorization are not performed.",
     "SHARED-FB-001 new material work reopens the exact PR subject through BUILDER. No Fresh Breaker, Owner or merge authority is asserted.",
     "SHARED-FB-001 Builder evidence binds new material b72785fb18b58f929bdd84688bbebeb6dd1b8142; prior Builder/Owner/Fresh Breaker evidence inactive for this digest. Full history checked; no independent acceptance or merge."
-  ]
+  ],
+  "resulting_merge_commit_sha": "2ad07eee9182e8dd156e0f330ab9f6f39077cf8b"
 }

@@ -1,0 +1,25 @@
+{
+  "id": "MERGED-UPLOAD-DRAW-PLATFORM",
+  "type": "MERGE_STATE",
+  "producer": "MERGE_HOSTING_GATE",
+  "role": "MERGE_HOSTING_GATE",
+  "authority": "MANUAL_AUTHORITY",
+  "commit_sha": "2ad07eee9182e8dd156e0f330ab9f6f39077cf8b",
+  "merge_commit_sha": "2ad07eee9182e8dd156e0f330ab9f6f39077cf8b",
+  "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+  "created_at": "2026-12-15T14:26:23.683014+00:00",
+  "verdict": "MERGED",
+  "active": true,
+  "report_path": "verification/reports/product-integration-20261214/UPLOAD-DRAW-MERGED.json",
+  "tree_sha": "fc5928c4572621218a83c5d07cd721d6affb69fa",
+  "repository": "SpanFabric/platform",
+  "pr": 9,
+  "provider": "GitHub",
+  "base": "cefbf84896c13ed2abbbca42edaa5e1b1917b862",
+  "accepted_head": "14a2f2f7f4774f6c96aebdb8102c4fbe9f98ac1f",
+  "parents": [
+    "cefbf84896c13ed2abbbca42edaa5e1b1917b862",
+    "14a2f2f7f4774f6c96aebdb8102c4fbe9f98ac1f"
+  ],
+  "merge_url": "https://github.com/SpanFabric/platform/commit/2ad07eee9182e8dd156e0f330ab9f6f39077cf8b"
+}
