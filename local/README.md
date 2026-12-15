@@ -66,7 +66,7 @@ well-formed request is a different command, not a detectable bit error.
   does not attest orderly COM release. A stopped OS process or uninterruptible
   kernel wait is beyond the userspace watchdog guarantee.
 
-Local coverage for PROTO-001/002/006â€“013 and HOST-002/005/006/008/009 only.
+Local coverage for PROTO-001/002/006–013 and HOST-002/005/006/008/009 only.
 This channel serializes bulk, control and completion. No PROTO-003/004/005
 credit or WAN per-draw architecture. TD-006 remains PROOF_REQUIRED. TD-019
 version rules apply. See host/README.md for resource and driver limitations.
