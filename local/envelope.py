@@ -40,6 +40,9 @@ def validate(name, args):
         require(args[4] in SPEC["color"].values(), "unknown command")
     if name == "upload_draw":
         require(args[4:8] == IMAGE and args[8] in (0, 1), "upload layout")
+        require(isinstance(args[9], (bytes, bytearray)) and len(args[9]) == 24 and
+                isinstance(args[10], (bytes, bytearray)) and len(args[10]) == 16384,
+                "upload payload size")
     if name in ("read", "cancel"):
         require(args[3], "zero ticket")
 
