@@ -1,0 +1,25 @@
+{
+  "id": "MERGED-PRODUCT-INTEGRATION-PLATFORM",
+  "type": "MERGE_STATE",
+  "producer": "MERGE_HOSTING_GATE",
+  "role": "MERGE_HOSTING_GATE",
+  "authority": "MANUAL_AUTHORITY",
+  "commit_sha": "17ac0cefb34b490b3964151549f9c44d2171b916",
+  "merge_commit_sha": "17ac0cefb34b490b3964151549f9c44d2171b916",
+  "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
+  "created_at": "2026-12-15T10:15:52.806114+00:00",
+  "verdict": "MERGED",
+  "active": true,
+  "report_path": "verification/reports/product-integration-20261214/MERGED-20261215.json",
+  "tree_sha": "df438cdf5f5f9d497c779ff1de6917bde7d09213",
+  "repository": "SpanFabric/platform",
+  "pr": 7,
+  "provider": "GitHub",
+  "base": "73cead8449dd803a3f911435c53a05c004848c65",
+  "accepted_head": "c5d6373f5944a6125eee19606d363a6c0ad46e97",
+  "parents": [
+    "73cead8449dd803a3f911435c53a05c004848c65",
+    "c5d6373f5944a6125eee19606d363a6c0ad46e97"
+  ],
+  "merge_url": "https://github.com/SpanFabric/platform/commit/17ac0cefb34b490b3964151549f9c44d2171b916"
+}
