@@ -30,7 +30,7 @@ entry gives opcode, request struct, successful result suffix struct, field
 names for both and allowed failure codes. Exact lengths, no trailing fields.
 Every reply echoes the operation, sequence and full original arguments,
 including session, texture, expected generation or ticket as applicable.
-Payload cap 16416 bytes, 16 byte header. Endian order is big, image is packed
+Legacy operations use up to 16416 bytes. The header is 16 bytes. Endian order is big, image is packed
 RGBA8 in row order. No native handles, FD, padded struct or row padding.
 The local transport in sg_pipe.py reads only the current field, leaving the
 next frame queued. One synchronous issuer and owned worker, two private pipes.
