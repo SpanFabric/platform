@@ -11,6 +11,7 @@ BY_ID = {op[0]: name for name, op in OPS.items()}
 IMAGE = tuple(SPEC["image"])
 CAPS = sum(SPEC["capabilities"].values())
 MIN = SPEC["minimum"]
+UPLOAD_DRAW = SPEC["capabilities"]["upload_draw"]
 MAX_ID = SPEC["request_id"]["last"]
 
 
@@ -37,6 +38,11 @@ def validate(name, args):
         require(args[3:] == IMAGE[:2], "texture bounds")
     if name == "submit":
         require(args[4] in SPEC["color"].values(), "unknown command")
+    if name == "upload_draw":
+        require(args[4:8] == IMAGE and args[8] in (0, 1), "upload layout")
+        require(isinstance(args[9], (bytes, bytearray)) and len(args[9]) == 24 and
+                isinstance(args[10], (bytes, bytearray)) and len(args[10]) == 16384,
+                "upload payload size")
     if name in ("read", "cancel"):
         require(args[3], "zero ticket")
 
@@ -79,8 +85,13 @@ def check_result(name, args, status, result):
     if status:
         require(not result, "error with payload")
     elif name == "open":
-        require(all(result[:2]) and result[2] == args[0] & CAPS, "session or negotiated caps")
-    elif name == "submit":
+        offered, required, _ = args
+        negotiated = result[2]
+        legacy = (offered & CAPS) & ~UPLOAD_DRAW
+        require(all(result[:2]) and negotiated & ~UPLOAD_DRAW == legacy and
+                negotiated & ~offered == 0 and required & ~negotiated == 0,
+                "session or negotiated caps")
+    elif name in ("submit", "upload_draw"):
         require(result[0] == args[3]+1, "wrong generation")
     elif name == "read":
         require(result[:4] == IMAGE and len(result[4]) == 16384, "packed layout")

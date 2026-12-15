@@ -30,7 +30,7 @@ entry gives opcode, request struct, successful result suffix struct, field
 names for both and allowed failure codes. Exact lengths, no trailing fields.
 Every reply echoes the operation, sequence and full original arguments,
 including session, texture, expected generation or ticket as applicable.
-Payload cap 16416 bytes, 16 byte header. Endian order is big, image is packed
+Legacy operations use up to 16416 bytes. The header is 16 bytes. Endian order is big, image is packed
 RGBA8 in row order. No native handles, FD, padded struct or row padding.
 The local transport in sg_pipe.py reads only the current field, leaving the
 next frame queued. One synchronous issuer and owned worker, two private pipes.
@@ -70,3 +70,30 @@ Local coverage for PROTO-001/002/006–013 and HOST-002/005/006/008/009 only.
 This channel serializes bulk, control and completion. No PROTO-003/004/005
 credit or WAN per-draw architecture. TD-006 remains PROOF_REQUIRED. TD-019
 version rules apply. See host/README.md for resource and driver limitations.
+
+
+## SGIP 1.0 optional upload and Draw
+
+Capability 16 enables opcode 8. A 1.0 peer can omit this optional bit. A
+client requiring it fails closed if the peer cannot negotiate it. Legacy
+operation layouts and reply binding are preserved.
+
+The request contains the target handle, expected generation, fixed width
+and height (64, 64), format (1), packed row pitch (256), Draw flag (0 or
+1), three little-endian float2 vertices and 16,384 RGBA8 bytes. The exact
+request is echoed in the response. Maximum body size including echo,
+status and successful generation is 16,449 bytes. The worker admits only
+the negotiated operation after receiving the complete frame. The native
+core checks the session, target, generation and vertex data before
+creating input resources. It uses the same queue and ticket as submit.
+Read publishes only after backend completion. Cancellation drains.
+A lost reply invalidates the channel. The worker never retries a Draw.
+
+The Windows SDK 10.0.26100.0 x64 fxc compiles host/src/upload_draw.hlsl
+with /nologo /O3 and /E vertex /T vs_5_0 or /E pixel /T ps_5_0. The built-in
+shader artifacts accept no wire bytecode. The pixel shader loads the
+uploaded texel at SV_Position. The client controls both vertex and texture
+contents. This is coverage for the local software profile only.
+Run host/ipc/test_upload_draw.py with the same base, library and fresh
+output arguments as test_ipc.py. It checks full-byte equality for two
+images, an omitted Draw, admission, skew, concurrency and recovery.

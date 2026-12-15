@@ -3,19 +3,19 @@
   "bridge_version": "manual-verification-bridge-v1",
   "repository": "platform",
   "authority_mode": "MANUAL_AUTHORITY",
-  "status": "POST_MERGE_VERIFIED",
-  "previous_status": "MERGED",
+  "status": "ACCEPTED",
+  "previous_status": "READY_FOR_OWNER_ACCEPTANCE",
   "transition": {
-    "from": "MERGED",
-    "to": "POST_MERGE_VERIFIED",
-    "authority": "POST_MERGE_WORKFLOW"
+    "from": "READY_FOR_OWNER_ACCEPTANCE",
+    "to": "ACCEPTED",
+    "authority": "OWNER"
   },
   "risk": {
     "class": "R3",
-    "reason": "Local product integration and prospective verified-cycle restart"
+    "reason": "Local SGIP upload/draw profile extension and actual backend command"
   },
-  "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
-  "review_subject_commit": "2c386b76e1f2d070bd3823df212d1bdbfc68a5eb",
+  "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+  "review_subject_commit": "21e84b95ca5ca876ef529dbebfd8f1dc7968f90e",
   "evidence": [
     {
       "id": "INITIAL-BASELINE-BOOTSTRAP-BUILDER-20260902",
@@ -339,7 +339,7 @@
       "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
       "created_at": "2026-12-14T12:22:50.122641+00:00",
       "verdict": "BUILDER_GREEN",
-      "active": true,
+      "active": false,
       "report_path": "verification/reports/product-integration-20261214/BUILDER.json"
     },
     {
@@ -351,7 +351,7 @@
       "commit_sha": "2c386b76e1f2d070bd3823df212d1bdbfc68a5eb",
       "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
       "created_at": "2026-12-14T12:04:18.542002+00:00",
-      "active": true,
+      "active": false,
       "verdict": "READY_FOR_OWNER_ACCEPTANCE",
       "report_path": "verification/reports/product-integration-20261214/independent/BREAKER.json",
       "report_sha256": "0d0b965535a86334823a19b6b8ef650ed6f7cce61db5918528cdc450528497f4"
@@ -366,7 +366,7 @@
       "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
       "created_at": "2026-12-15T09:59:34.851676+00:00",
       "verdict": "ACCEPTED",
-      "active": true,
+      "active": false,
       "report_path": "verification/reports/product-integration-20261214/OWNER-ACCEPTANCE.json"
     },
     {
@@ -380,7 +380,7 @@
       "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
       "created_at": "2026-12-15T10:15:52.806114+00:00",
       "verdict": "MERGED",
-      "active": true,
+      "active": false,
       "report_path": "verification/reports/product-integration-20261214/MERGED-20261215.json"
     },
     {
@@ -394,8 +394,47 @@
       "review_subject_digest": "b8ffb3ca57af26ea5e63fd889ec3d969ff66fa97e01a8e0514a47453eb8f773a",
       "created_at": "2026-12-15T10:30:05.951651+00:00",
       "verdict": "PASS",
-      "active": true,
+      "active": false,
       "report_path": "verification/reports/product-integration-20261214/POST-MERGE-VERIFICATION-20261215.json"
+    },
+    {
+      "id": "BUILDER-UPLOAD-DRAW-20261215-PLATFORM",
+      "type": "BUILDER_REPORT",
+      "role": "BUILDER",
+      "producer": "BUILDER",
+      "authority": "MANUAL_AUTHORITY",
+      "active": true,
+      "verdict": "BUILDER_GREEN",
+      "commit_sha": "21e84b95ca5ca876ef529dbebfd8f1dc7968f90e",
+      "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+      "created_at": "2026-12-15T10:54:21.098657+00:00",
+      "report_path": "verification/reports/product-integration-20261214/UPLOAD-DRAW-BUILDER.json"
+    },
+    {
+      "id": "UPLOAD-DRAW-FRESH-BREAKER-20261215-PLATFORM",
+      "type": "BREAKER_REPORT",
+      "producer": "FRESH_BREAKER",
+      "role": "FRESH_BREAKER",
+      "authority": "MANUAL_AUTHORITY",
+      "active": true,
+      "verdict": "READY_FOR_OWNER_ACCEPTANCE",
+      "commit_sha": "21e84b95ca5ca876ef529dbebfd8f1dc7968f90e",
+      "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+      "created_at": "2026-12-15T10:55:49.639958Z",
+      "report_path": "verification/reports/product-integration-20261214/UPLOAD-DRAW-BREAKER-REFERENCE.json"
+    },
+    {
+      "id": "OWNER-ACCEPTANCE-UPLOAD-DRAW-PLATFORM",
+      "type": "ACCEPTANCE",
+      "producer": "OWNER",
+      "role": "OWNER",
+      "authority": "MANUAL_AUTHORITY",
+      "commit_sha": "21e84b95ca5ca876ef529dbebfd8f1dc7968f90e",
+      "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+      "created_at": "2026-12-15T14:15:36.192142+00:00",
+      "verdict": "ACCEPTED",
+      "active": true,
+      "report_path": "verification/reports/product-integration-20261214/UPLOAD-DRAW-OWNER-ACCEPTANCE.json"
     }
   ],
   "remediation_inputs": [
@@ -561,6 +600,5 @@
     "Owner-authorized append-only persistence of FBR-WTR-001-POSITIVE-PATH-FALLBACK-FINAL-20261004: technical ACCEPTED bound to material 42f80f11eebc94d3e536596f8f0268cc57503210 and digest caaa93e1ca2897e4dad9cea96afebc1215cec4b0e640b3b2a78ed2291a9b24a9. Historical reports remain unchanged and historical failed Fresh BREAKER state evidence remains inactive. READY_FOR_OWNER_ACCEPTANCE is technical readiness only; hosting controls, Owner Acceptance, merge/post-merge, GATE-000 PASS, PHASE-000 completion and PHASE-001 authorization are not performed.",
     "SHARED-FB-001 new material work reopens the exact PR subject through BUILDER. No Fresh Breaker, Owner or merge authority is asserted.",
     "SHARED-FB-001 Builder evidence binds new material b72785fb18b58f929bdd84688bbebeb6dd1b8142; prior Builder/Owner/Fresh Breaker evidence inactive for this digest. Full history checked; no independent acceptance or merge."
-  ],
-  "resulting_merge_commit_sha": "17ac0cefb34b490b3964151549f9c44d2171b916"
+  ]
 }

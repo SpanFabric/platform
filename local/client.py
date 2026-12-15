@@ -4,7 +4,7 @@ import subprocess
 import threading
 import time
 
-from envelope import require, request, unpack_response
+from envelope import UPLOAD_DRAW, require, request, unpack_response
 from sg_pipe import receive, send
 
 
@@ -49,7 +49,7 @@ class Client:
         elif name == "release":
             require(key in self.textures, "unexpected release")
             del self.textures[key]
-        elif name == "submit":
+        elif name in ("submit", "upload_draw"):
             require(self.textures.get(key) == args[3], "stale submission")
             self.textures[key] = data[0]
             self.pending = (*args[:3], data[0])
@@ -59,6 +59,7 @@ class Client:
             require(not self.dead, "closed channel")
             require(name == "open" or self.session, "open required")
             require(name != "cancel" or self.caps & 8, "cancel disabled")
+            require(name != "upload_draw" or self.caps & UPLOAD_DRAW, "upload_draw disabled")
             packet = request(name, self.seq, args)
             try:
                 deadline = time.monotonic()+15

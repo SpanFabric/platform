@@ -1,0 +1,30 @@
+{
+  "id": "UPLOAD-DRAW-FRESH-BREAKER-20261215-PLATFORM",
+  "type": "BREAKER_REPORT",
+  "producer": "FRESH_BREAKER",
+  "role": "FRESH_BREAKER",
+  "authority": "MANUAL_AUTHORITY",
+  "active": true,
+  "verdict": "READY_FOR_OWNER_ACCEPTANCE",
+  "commit_sha": "21e84b95ca5ca876ef529dbebfd8f1dc7968f90e",
+  "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+  "created_at": "2026-12-15T10:55:49.639958Z",
+  "report_path": "verification/reports/product-integration-20261214/UPLOAD-DRAW-BREAKER-REFERENCE.json",
+  "original_archive": "verification/reports/product-integration-20261214/UPLOAD-DRAW-INDEPENDENT-ORIGINALS-20261215.zip",
+  "original_sha256": {
+    "sg-draw-FRESH-BREAKER-VERDICT-20261215-final-original.json": "743de711891a692e73a4ac75a8a19ac7585c38e10dcb1ee435173a73b9928669",
+    "sg-draw-FRESH-BREAKER-UD-FB-001-original.json": "e1b73a16da251957a5d692f48fdb098372a80c9ce078c851b2f11e1a5df4ec99",
+    "sg-draw-FRESH-BREAKER-UD-FB-001-revalidated.json": "b351ca4895812851fca21294008c7cda6340b6d8ff0f4b2d17fe1263a477225d"
+  },
+  "scope": "Negotiated SGIP local software-profile resource upload and actual Neptune Draw only",
+  "subject": {
+    "repository": "SpanFabric/platform",
+    "worktree": "C:/Users/sever/.codex/worktrees/sg-draw-20261215/platform",
+    "commit_sha": "21e84b95ca5ca876ef529dbebfd8f1dc7968f90e",
+    "tree_sha": "59ad299ee6760ee972c0406fbce26a18260b4644",
+    "base_sha": "cefbf84896c13ed2abbbca42edaa5e1b1917b862",
+    "review_subject_digest": "f8733ed2bb64629ff4364c9811933d8ac48d468ff807b04e1fe1056c59a5f3c6",
+    "material_file_count": 17
+  },
+  "recording": "Existing verdict recorded as authorized by its independent author."
+}
